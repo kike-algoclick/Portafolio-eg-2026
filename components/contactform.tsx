@@ -17,27 +17,27 @@ export default function ContactForm() {
   
   
 
- async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget; 
-    setStatus("sending");
+ async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+   e.preventDefault();
+   const form = e.currentTarget;
+   setStatus("sending");
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({name, email, message}),
-      });
-      if (!res.ok) throw new Error();
-      form.reset();
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
-  } 
+   try {
+     const res = await fetch("/api/contact", {
+       method: "POST",
+       headers: { "Content-Type": "application/json" },
+       body: JSON.stringify({ name, email, message }),
+     });
+     if (!res.ok) throw new Error();
+     form.reset();
+     setStatus("sent");
+   } catch {
+     setStatus("error");
+   }
+ } 
 
   return (
-    <form  onSubmit={onSubmit} className="flex w-full max-w-lg flex-col gap-3 text-left p-3">
+    <form  onSubmit={onSubmit}  className="flex w-full max-w-lg flex-col gap-3 text-left p-3">
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <input
           name="name"
@@ -86,9 +86,9 @@ export default function ContactForm() {
       />
 
       <button
-        type="submit"
+       type="submit"
         disabled={status === "sending"}
-        className="mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-magenta-accent px-6 font-sans text-sm font-semibold text-black transition duration-200 hover:brightness-110 disabled:opacity-70"
+        className=" z-10 mt-1 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-magenta-accent px-6 font-sans text-sm font-semibold text-black transition duration-200 hover:brightness-110 disabled:opacity-70"
       >
         {status === "sending" && (
           <>
