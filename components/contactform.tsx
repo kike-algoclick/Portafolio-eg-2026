@@ -10,6 +10,12 @@ const field =
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  
+  
+  
 
  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -20,7 +26,7 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify({name, email, message}),
       });
       if (!res.ok) throw new Error();
       form.reset();
@@ -35,14 +41,18 @@ export default function ContactForm() {
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <input
           name="name"
+          value={name}
           required
           maxLength={80}
           placeholder="Your name"
           autoComplete="name"
+          onChange= {(e) => setName(e.target.value)}
           className={field}
         />
         <input
           name="email"
+          value={email}
+          onChange={(e)=> setEmail(e.target.value) }
           type="email"
           required
           maxLength={120}
@@ -54,6 +64,8 @@ export default function ContactForm() {
 
       <textarea
         name="message"
+        value={message}
+        onChange={(e)=> setMessage(e.target.value)}
         required
         minLength={10}
         maxLength={2000}
