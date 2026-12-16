@@ -1,4 +1,5 @@
 'use client'
+
 import { useState, type FormEvent } from "react";
 import { Send, Check, Loader2 } from "lucide-react";
 
@@ -10,7 +11,7 @@ const field =
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
 
- /*  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+ async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget; 
     setStatus("sending");
@@ -27,10 +28,10 @@ export default function ContactForm() {
     } catch {
       setStatus("error");
     }
-  } */
+  } 
 
   return (
-    <form /* onSubmit={onSubmit}  */className="flex w-full max-w-lg flex-col gap-3 text-left">
+    <form  onSubmit={onSubmit} className="flex w-full max-w-lg flex-col gap-3 text-left">
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <input
           name="name"
