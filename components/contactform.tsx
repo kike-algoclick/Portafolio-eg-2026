@@ -6,7 +6,7 @@ import { Send, Check, Loader2 } from "lucide-react";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "w-full rounded-xl border border-bordes bg-main-fondo/70 px-4 py-3 font-sans text-base text-texto outline-none transition placeholder:text-texto-secundario focus:border-magenta-accent focus:ring-2 focus:ring-magenta-accent/30 md:text-sm";
+  "w-full rounded-xl border border-bordes bg-main-fondo/70 px-4 py-3 font-sans text-base text-texto outline-none transition placeholder:text-texto-secundario focus:border-magenta-accent focus:ring-2 focus:ring-magenta-accent/30 md:text-sm z-20";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
