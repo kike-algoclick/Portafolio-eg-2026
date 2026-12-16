@@ -28,7 +28,7 @@ export default function ContactForm() {
    });
 
    if (res.ok) {
-     setStatus("ok");
+     setStatus("sent");
      setName("");
      setEmail("");
      setMessage("");
