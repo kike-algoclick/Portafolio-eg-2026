@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Send, Check, Loader2 } from "lucide-react";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error" | "ok";
 
 const field =
   "w-full rounded-xl border border-bordes bg-main-fondo/70 px-4 py-3 font-sans text-base text-texto outline-none transition placeholder:text-texto-secundario focus:border-magenta-accent focus:ring-2 focus:ring-magenta-accent/30 md:text-sm z-20";
@@ -19,22 +19,23 @@ export default function ContactForm() {
 
  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
    e.preventDefault();
-   const form = e.currentTarget;
    setStatus("sending");
 
-   try {
-     const res = await fetch("/api/contact", {
-       method: "POST",
-       headers: { "Content-Type": "application/json" },
-       body: JSON.stringify({ name, email, message }),
-     });
-     if (!res.ok) throw new Error();
-     form.reset();
-     setStatus("sent");
-   } catch {
+   const res = await fetch("/api/contact", {
+     method: "POST",
+     headers: { "Content-Type": "application/json" },
+     body: JSON.stringify({ name, email, message }),
+   });
+
+   if (res.ok) {
+     setStatus("ok");
+     setName("");
+     setEmail("");
+     setMessage("");
+   } else {
      setStatus("error");
    }
- } 
+ }
 
   return (
     <form  onSubmit={onSubmit}  className="flex w-full max-w-lg flex-col gap-3 text-left p-3">
