@@ -132,7 +132,7 @@ export default function NavBar({ onClick, isActive, onClose }: ActiveSideBar) {
             </a>
           </div>
 
-          {/* CTA: solo en pantallas anchas */}
+          
           <Link
             href="#contact"
             className="hidden h-10 items-center gap-2 rounded-full bg-magenta-accent px-5 font-sans text-sm font-semibold text-black lg:inline-flex"

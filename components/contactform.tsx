@@ -38,7 +38,7 @@ export default function ContactForm() {
  }
 
   return (
-    <form  onSubmit={onSubmit}  className="flex w-full max-w-lg flex-col gap-3 text-left p-3">
+    <form  onSubmit={onSubmit} id="contact" className="flex w-full max-w-lg flex-col gap-3 text-left p-3">
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <input
           name="name"
